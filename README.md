@@ -1,85 +1,77 @@
-Mist
+# Mist
 
-Mist is a dynamically typed programming language built in Rust, inspired by water shaping iron.
+**Mist** is a dynamically typed programming language implemented in Rust, inspired by the idea of shaping iron with water.
 
-This project is a Rust implementation of the tree-walk interpreter and bytecode virtual machine designed in Robert Nystrom's excellent book, Crafting Interpreters.
+This project is an implementation of the tree-walk interpreter and bytecode virtual machine concepts explored in Robert Nystrom's excellent book, *Crafting Interpreters*.
 
-🚀 Features Currently Supported
+## 🚀 Features
 
-Data Types: Numbers (f64), Booleans, Strings, and nil.
+Mist currently supports:
 
-Arithmetic & Logic: +, -, *, /, >, <, >=, <=, ==, !=, !
+- **Data Types:** Numbers (`f64`), Booleans, Strings, and `nil`.
+- **Arithmetic & Comparison:** `+`, `-`, `*`, `/`, `>`, `<`, `>=`, `<=`, `==`, `!=`.
+- **Logical Negation:** `!`.
+- **String Concatenation:** Implicit type coercion (e.g., `print "Version " + 1;` outputs `Version 1`).
+- **Variables:** Dynamically typed variable declarations using `var`.
+- **Control Flow:** `if`, `else`, and `while` statements.
+- **Block Scoping:** Nested environments using `{ ... }`, with support for variable shadowing.
+- **Comments:** Single-line comments using `//`.
 
-String Concatenation: Implicit coercion (e.g., print "Version " + 1; -> Version 1)
+## 📝 Roadmap
 
-Variables: Dynamically typed declarations using var.
+The project is being developed in phases, following the concepts introduced in *Crafting Interpreters*.
 
-Control Flow: if / else conditional branching and while loops.
+### Phase 1: Front-End
 
-Block Scoping: { ... } syntax supporting nested local environments and variable shadowing.
+- [X]  Lexer / Scanner
+- [X]  Parser (Recursive Descent)
+- [X]  Abstract Syntax Tree (AST)
 
-Comments: Single-line // comments.
+### Phase 2: Tree-Walk Interpreter
 
-📝 Todo (In Progress)
+- [X]  Tree-Walking Evaluator
+- [X]  Dynamic Runtime Values
+- [X]  Global & Local Environments
+- [X]  Block Scoping
 
-$$x$$
+### Phase 3: State & Control Flow
 
- Lexer / Scanner
+- [X]  Variable Declarations and Assignment
+- [X]  Variable Shadowing
+- [X]  Conditional Branching (`if` / `else`)
+- [X]  Loops (`while`)
 
-$$x$$
+### Upcoming Features
 
- Parser (Abstract Syntax Trees via Recursive Descent)
+- [ ]  Logical Operators (`and` / `or`)
+- [ ]  Functions & Callables
+- [ ]  Closures
+- [ ]  Classes & Instances
+- [ ]  Bytecode Virtual Machine
 
-$$x$$
+## 💻 Getting Started
 
- Tree-Walking Evaluator
+### Prerequisites
 
-$$x$$
+Ensure you have [Rust](https://www.rust-lang.org/tools/install) and Cargo installed.
 
- Global & Local Environments (Block Scope)
-
-$$x$$
-
- Control Flow (If/While)
-
-$$$$
-
- Logical Operators (and / or)
-
-$$$$
-
- Functions & Callables
-
-$$$$
-
- Closures
-
-$$$$
-
- Classes & Instances
-
-$$$$
-
- Bytecode Virtual Machine (Phase 2)
-
-💻 Running the Project
-
-Ensure you have Rust and Cargo installed.
+### Running Mist
 
 Start the interactive REPL:
 
+```bash
 cargo run
+```
 
+Execute a Mist script:
 
-
-Run a Mist script file:
-
+```bash
 cargo run script.mist
+```
 
+### Example
 
-
-Example Mist Script
-
+```javascript
 var language = "Mist";
 var version = 1;
 
@@ -88,20 +80,40 @@ if (version < 2) {
 }
 
 var counter = 1;
+
 while (counter <= 3) {
     print "Loading step: " + counter;
     counter = counter + 1;
 }
+```
 
+**Output:**
 
+```text
+Welcome to Mist!
+Loading step: 1
+Loading step: 2
+Loading step: 3
+```
 
-📈 Progress Reports & Dev Log
+## 📈 Development Log
 
-Phase 3: State & Control Flow (Current)
-Successfully transitioned from a pure calculator to a Turing-complete language. Implemented a Vars environment system utilizing nested Rust HashMaps to store program state. Added lexical scoping via environment chaining for { ... } blocks. Hooked up conditional branching (if/else) and native Rust loops to seamlessly handle Mist while loops.
+### Phase 3: State & Control Flow — In Progress
 
-Phase 2: The Tree-Walk Interpreter (Completed)
-Built the execution back-end. The interpreter successfully walks the Abstract Syntax Tree node-by-node to evaluate mathematical equations. Implemented a MistValue enum to handle dynamic type checking and runtime error propagation at execution time. Upgraded the + operator to handle string concatenation.
+Transitioned Mist from a basic expression evaluator into a stateful, Turing-complete language.
 
-Phase 1: The Front-End (Lexing & Parsing) (Completed)
-Constructed the scanning and parsing pipeline. The Lexer successfully reads raw source code strings and chops them into precise tokens, utilizing lookahead for multi-character operators (<=, ==). The Recursive Descent Parser flawlessly consumes those tokens to build a hierarchical Abstract Syntax Tree (AST) that strictly enforces standard order of operations (PEMDAS).
+Implemented a variable environment system using nested Rust `HashMap`s to maintain program state. Introduced lexical scoping through environment chaining, allowing nested blocks and variable shadowing. Added conditional branching with `if` / `else` and implemented `while` loops to support iterative execution.
+
+### Phase 2: Tree-Walk Interpreter — Completed
+
+Built the execution backend, enabling the interpreter to traverse and evaluate the Abstract Syntax Tree node by node.
+
+Introduced a `MistValue` enum to represent dynamically typed runtime values, alongside runtime error handling and type checking. Extended the `+` operator to support both numerical addition and string concatenation.
+
+### Phase 1: Front-End — Completed
+
+Built the lexical analysis and parsing pipeline.
+
+Implemented a lexer that converts raw source code into tokens, with lookahead support for multi-character operators such as `<=` and `==`.
+
+Developed a Recursive Descent Parser that consumes these tokens and constructs a hierarchical Abstract Syntax Tree (AST), while enforcing operator precedence and expression associativity.
